@@ -9,7 +9,7 @@ import gzip
 import pickle
 import numpy as np
 import pandas as pd
-from sklearn.preprocessing import MinMaxScaler
+from sklearn.preprocessing import StandardScaler
 import torch
 from config import *
 
@@ -78,11 +78,11 @@ def build_matrices(df):
 
 def normalize(speed_pivot, flow_pivot):
     """
-    Scale speed and flow values to [0, 1].
+    Scale speed and flow values using Z-score normalization.
     Returns scaled arrays and the scalers (needed to inverse later).
     """
-    speed_scaler = MinMaxScaler()
-    flow_scaler  = MinMaxScaler()
+    speed_scaler = StandardScaler()
+    flow_scaler  = StandardScaler()
 
     speed_scaled = speed_scaler.fit_transform(speed_pivot.values)
     flow_scaled  = flow_scaler.fit_transform(flow_pivot.values)

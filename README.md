@@ -424,20 +424,23 @@ Résultat : matrice 288 × 320
 
 On fait la même chose pour le débit → deux matrices 288×320.
 
-### Étape 3 : Normalisation (MinMaxScaler)
+### Étape 3 : Normalisation (Z-Score)
 
 **Problème :** les vitesses vont de 0 à ~80 mph, les débits de 0 à ~300 véhicules.
 Des échelles si différentes perturbent l'entraînement — le modèle va sur-pondérer les grandes valeurs.
 
-**Solution :** ramener toutes les valeurs entre 0 et 1.
-
+**Solution :** Normalisation avec Z-Score
+> Et pourquoi ce n'est pas **MinMax** ?! 
 ```
-Formule : valeur_normalisée = (valeur - min) / (max - min)
+	- Z-Score vs Min-Max
+  - **Min-Max**: Squiches everthing to [0,1]
+  `x_norm = (x - x_min) / (x_max - x_min)`
 
-Exemples :
-  Vitesse 0 mph  → (0 - 0) / (80 - 0)  = 0.0
-  Vitesse 40 mph → (40 - 0) / (80 - 0) = 0.5
-  Vitesse 80 mph → (80 - 0) / (80 - 0) = 1.0
+  - **Z-Score**: Centers around mean, scales by standard deviation
+  `x_norm = (x - mean) / std`
+
+  Traffic flow can have large peaks; Min-Max is sensitive to extreme values and can compress most normal values into a narrow range, which often hurts learning.(-> in other words: Imagine a crash caused the vehicle to have an extreme value, this will influence the entire scale (because this is the x_max), contrary to Z-Score which dosen't get influenced by outlier
+  )
 ```
 
 > On garde les "scalers" (speed_scaler, flow_scaler) pour pouvoir faire l'opération inverse à la fin et retrouver les vraies valeurs en mph.
